@@ -154,6 +154,9 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<button v-if="prefer.s.showClipButtonInNoteFooter" ref="clipButton" :class="$style.footerButton" class="_button" @mousedown.prevent="clip()">
 					<i class="ti ti-paperclip"></i>
 				</button>
+				<button ref="detailButton" :class="$style.footerButton" :title="i18n.ts.details" class="_button" @mousedown.prevent="openDetail()">
+					<i class="ti ti-info-circle"></i>
+				</button>
 				<button ref="menuButton" :class="$style.footerButton" class="_button" @mousedown.prevent="showMenu()">
 					<i class="ti ti-dots"></i>
 				</button>
@@ -297,6 +300,7 @@ const { $note: $appearNote, subscribe: subscribeManuallyToNoteCapture } = useNot
 
 const rootEl = useTemplateRef('rootEl');
 const menuButton = useTemplateRef('menuButton');
+const detailButton = useTemplateRef('detailButton');
 const renoteButton = useTemplateRef('renoteButton');
 const renoteTime = useTemplateRef('renoteTime');
 const reactButton = useTemplateRef('reactButton');
@@ -609,6 +613,10 @@ function onContextmenu(ev: PointerEvent): void {
 		const { menu, cleanup } = getNoteMenu({ note: note, translating, translation, currentClip: currentClip?.value });
 		os.contextMenu(menu, ev).then(focus).finally(cleanup);
 	}
+}
+
+function openDetail(): void {
+	os.pageWindow(`/notes/${appearNote.id}`);
 }
 
 function showMenu(): void {
